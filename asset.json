@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
   "schema": 1,
   "name": "sash-window",
   "title": "Sash window",
   "description": "An adjustable sliding sash window for Blender, with its frame, trim and sill, in the plain style of about 1800.",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/sash-window",
@@ -21,7 +21,7 @@
       "StoryUniverseStudio/wooden-board": "1.4.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.5.1",
+      "StoryUniverseStudio/asset-format": "1.6.1",
       "StoryUniverseStudio/limewash": "1.0.0",
       "StoryUniverseStudio/weather-side": "1.0.0",
       "StoryUniverseStudio/window-glass": "1.0.0",

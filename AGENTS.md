@@ -17,7 +17,7 @@ An adjustable sliding sash window for Blender, with its frame, trim and sill, in
 - **Collection:** `Sash window`. Its empty has the same name, and every piece is its child.
 - **Origin:** the middle of the sill, in the middle of the wall's thickness. X runs across and Z is up.
 - **Outdoors is +Y,** and the room is -Y.
-- **To open it,** use `Raise`. In a ready-made version, move `Sash window, lower sash` along Z, from 0.001 to 0.768. Nothing stops it going further.
+- **To open it,** use `Raise`. In a ready-made version, move `Sash window, lower sash`. The `motion` property on it says how far it can go.
 - **Objects:** `Sash window, <piece>`. For example, `Sash window, upper sash` and `Sash window, sill`.
 - **Identical pieces share a mesh** in ready-made versions. Make one single-user before editing it.
 - **UVs:** `UVMap`, where 1 unit is 1 metre.
