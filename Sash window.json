@@ -1,0 +1,338 @@
+{
+  "recipe": 1,
+  "name": "Sash window",
+  "size": 0.2,
+  "controls": [
+    {"name": "Wall thickness", "as": "D", "default": 0.13, "min": 0.1, "max": 0.6, "unit": "m"},
+    {"name": "Panes across", "as": "N", "default": 3, "min": 1, "max": 8, "about": "In each sash"},
+    {"name": "Rows above", "as": "U", "default": 3, "min": 1, "max": 8, "about": "In the upper sash"},
+    {"name": "Rows below", "as": "B", "default": 2, "min": 1, "max": 8, "about": "In the lower sash"},
+    {"name": "Pane width", "as": "X", "default": 0.197, "min": 0.08, "max": 0.8, "unit": "m"},
+    {"name": "Pane height", "as": "Y", "default": 0.248, "min": 0.08, "max": 1.2, "unit": "m"},
+    {"name": "Raise", "as": "R", "default": 0.0, "min": 0, "max": 2, "unit": "m", "about": "Slides the lower sash up. It stops before the top"}
+  ],
+  "parts": {"Window sash": "window-sash/Window sash", "Weather side": "weather-side/Weather side", "Wooden board": "wooden-board/Wooden board"},
+  "materials": {
+    "Half-weathered pine": "wood-pine-aged/Aged pine",
+    "Half-weathered pine end grain": "wood-pine-aged/Aged pine",
+    "Limewash": "limewash/Limewash",
+    "Window glass": "window-glass/Window glass",
+    "Indoor pine": "wood-pine-aged/Aged pine",
+    "Indoor pine end grain": "wood-pine-aged/Aged pine",
+    "Weathered pine": "wood-pine-aged/Aged pine",
+    "Weathered pine end grain": "wood-pine-aged/Aged pine"
+  },
+  "places": [{"name": "lower sash", "at": [0, -0.019, "=0.001+min(R, B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-(B*Y+(B-1)*0.018+0.07+0.032)-0.06)"]}],
+  "pieces": [
+    {
+      "name": "upper sash",
+      "at": [0, 0.019, "=B*Y+(B-1)*0.018+0.07+0.032-0.032+0.001"],
+      "part": "Window sash",
+      "settings": {"Panes across": "=N", "Panes high": "=U", "Pane width": "=X", "Pane height": "=Y", "Top width": 0.045, "Bottom width": 0.032, "Seed": 3},
+      "materials": {"Wood": "Half-weathered pine", "End grain": "Half-weathered pine end grain", "Putty": "Limewash", "Glass": "Window glass"},
+      "then": [{"part": "Weather side", "settings": {"Assembly": {"assembly": "itself"}, "Start": 0.019}}]
+    },
+    {
+      "name": "lower sash frame",
+      "on": "lower sash",
+      "part": "Window sash",
+      "settings": {"Panes across": "=N", "Panes high": "=B", "Pane width": "=X", "Pane height": "=Y", "Seed": 8},
+      "materials": {"Wood": "Half-weathered pine", "End grain": "Half-weathered pine end grain", "Putty": "Limewash", "Glass": "Window glass"},
+      "then": [{"part": "Weather side", "settings": {"Assembly": {"assembly": "itself"}, "Start": -0.019}}]
+    },
+    {
+      "name": "left side of the frame",
+      "at": ["=-((N*X+(N-1)*0.018+0.09+0.005)/2+0.015)", 0, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2-0.01"],
+      "x": [0, 0, 1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {"Detail": "Standard", 
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.02",
+        "Width": "=D",
+        "Thickness": 0.03,
+        "Edge radius": 0.0022,
+        "Seed": 11,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Half-weathered pine", "End grain": "Half-weathered pine end grain"},
+      "then": [{"part": "Weather side", "settings": {"Assembly": {"assembly": "itself"}, "Start": -0.002}}]
+    },
+    {
+      "name": "left inside strip",
+      "at": ["=-((N*X+(N-1)*0.018+0.09+0.005)/2-0.006)", -0.0472, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2"],
+      "x": [0, 0, 1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.001",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 21,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "left outside strip",
+      "at": ["=-((N*X+(N-1)*0.018+0.09+0.005)/2-0.006)", 0.0472, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2"],
+      "x": [0, 0, 1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.001",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 21,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "left inside trim",
+      "at": ["=-((N*X+(N-1)*0.018+0.09+0.005)/2+0.006+0.0425)", "=-(D/2)-0.0095", "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2+0.006-0.001"],
+      "x": [0, 0, 1],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.012",
+        "Width": 0.085,
+        "Thickness": 0.019,
+        "Edge radius": 0.003,
+        "Seed": 41,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "left outside trim",
+      "at": ["=-((N*X+(N-1)*0.018+0.09+0.005)/2+0.006+0.0425)", "=D/2+0.0095", "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2-0.009"],
+      "x": [0, 0, 1],
+      "y": [-1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.03",
+        "Width": 0.085,
+        "Thickness": 0.019,
+        "Edge radius": 0.003,
+        "Seed": 51,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "right side of the frame",
+      "at": ["=(N*X+(N-1)*0.018+0.09+0.005)/2+0.015", 0, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2-0.01"],
+      "x": [0, 0, -1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {"Detail": "Standard", 
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.02",
+        "Width": "=D",
+        "Thickness": 0.03,
+        "Edge radius": 0.0022,
+        "Seed": 11,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Half-weathered pine", "End grain": "Half-weathered pine end grain"},
+      "then": [{"part": "Weather side", "settings": {"Assembly": {"assembly": "itself"}, "Start": -0.002}}]
+    },
+    {
+      "name": "right inside strip",
+      "at": ["=(N*X+(N-1)*0.018+0.09+0.005)/2-0.006", -0.0472, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2"],
+      "x": [0, 0, -1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.001",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 21,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "right outside strip",
+      "at": ["=(N*X+(N-1)*0.018+0.09+0.005)/2-0.006", 0.0472, "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2"],
+      "x": [0, 0, -1],
+      "y": [0, 1, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.001",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 21,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "right inside trim",
+      "at": ["=(N*X+(N-1)*0.018+0.09+0.005)/2+0.006+0.0425", "=-(D/2)-0.0095", "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2+0.006-0.001"],
+      "x": [0, 0, -1],
+      "y": [1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.012",
+        "Width": 0.085,
+        "Thickness": 0.019,
+        "Edge radius": 0.003,
+        "Seed": 41,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "right outside trim",
+      "at": ["=(N*X+(N-1)*0.018+0.09+0.005)/2+0.006+0.0425", "=D/2+0.0095", "=(B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025)/2-0.009"],
+      "x": [0, 0, -1],
+      "y": [1, 0, 0],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.03",
+        "Width": 0.085,
+        "Thickness": 0.019,
+        "Edge radius": 0.003,
+        "Seed": 51,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "top of the frame",
+      "at": [0, 0, "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.015"],
+      "part": "Wooden board",
+      "settings": {"Detail": "Standard", 
+        "Length": "=N*X+(N-1)*0.018+0.09+0.005+0.06",
+        "Width": "=D",
+        "Thickness": 0.03,
+        "Edge radius": 0.0022,
+        "Seed": 15,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Half-weathered pine", "End grain": "Half-weathered pine end grain"},
+      "then": [{"part": "Weather side", "settings": {"Assembly": {"assembly": "itself"}, "Start": 0.03}}]
+    },
+    {
+      "name": "top inside strip",
+      "at": [0, -0.0472, "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.006"],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=N*X+(N-1)*0.018+0.09+0.005-0.025",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 25,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "top outside strip",
+      "at": [0, 0.0472, "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025-0.006"],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=N*X+(N-1)*0.018+0.09+0.005-0.025",
+        "Width": 0.0185,
+        "Thickness": 0.012,
+        "Edge radius": 0.003,
+        "Seed": 25,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "top inside trim",
+      "at": [0, "=-(D/2)-0.011", "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.0125+0.0475"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Length": "=N*X+(N-1)*0.018+0.09+0.005+0.25", "Width": 0.095, "Edge radius": 0.003, "Seed": 45, "Edge wear": 0.55, "Warp": 0.08, "Tool marks": 0.6},
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "top outside trim",
+      "at": [0, "=D/2+0.011", "=B*Y+(B-1)*0.018+0.07+0.032+(U*Y+(U-1)*0.018+0.032+0.045)-0.032+0.0025+0.0125+0.0475"],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {"Length": "=N*X+(N-1)*0.018+0.09+0.005+0.25", "Width": 0.095, "Edge radius": 0.003, "Seed": 45, "Edge wear": 0.55, "Warp": 0.08, "Tool marks": 0.6},
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "sill",
+      "at": [0, "=D/2-0.04", -0.0325],
+      "turn": [-0.1221731, 0, 0],
+      "part": "Wooden board",
+      "settings": {"Length": "=N*X+(N-1)*0.018+0.09+0.005+0.2", "Thickness": 0.042, "Edge radius": 0.005, "Seed": 65, "Edge wear": 0.8, "Warp": 0.08, "Tool marks": 0.6},
+      "materials": {"Wood": "Weathered pine", "End grain": "Weathered pine end grain"}
+    },
+    {
+      "name": "inside shelf",
+      "at": [0, "=-(D/2)-0.012", -0.0125],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=N*X+(N-1)*0.018+0.09+0.005+0.27",
+        "Width": 0.092,
+        "Thickness": 0.024,
+        "Edge radius": 0.006,
+        "Seed": 75,
+        "Edge wear": 0.8,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    },
+    {
+      "name": "trim under the shelf",
+      "at": [0, "=-(D/2)-0.009", -0.0625],
+      "x": [1, 0, 0],
+      "y": [0, 0, 1],
+      "part": "Wooden board",
+      "settings": {
+        "Length": "=N*X+(N-1)*0.018+0.09+0.005+0.18",
+        "Width": 0.075,
+        "Thickness": 0.018,
+        "Edge radius": 0.003,
+        "Seed": 85,
+        "Edge wear": 0.55,
+        "Warp": 0.08,
+        "Tool marks": 0.6
+      },
+      "materials": {"Wood": "Indoor pine", "End grain": "Indoor pine end grain"}
+    }
+  ],
+ "ready_made": [
+  {"name": "Sash window"}
+ ]
+}

@@ -1,44 +1,61 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.4.0/asset.schema.json",
   "schema": 1,
   "name": "sash-window",
   "title": "Sash window",
   "description": "An adjustable sliding sash window for Blender, with its frame, trim and sill, in the plain style of about 1800.",
-  "version": "1.0.1",
+  "version": "2.0.0",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/sash-window",
-  "tags": [
-    "1800s",
-    "building",
-    "glass",
-    "sash",
-    "window",
-    "wood"
-  ],
+  "tags": ["1800s", "building", "glass", "sash", "window", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
-  },
+  "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
       "StoryUniverseStudio/limewash": "1.0.0",
-      "StoryUniverseStudio/window-glass": "1.0.0",
-      "StoryUniverseStudio/wood-pine": "1.0.2",
-      "StoryUniverseStudio/wood-pine-aged": "1.0.1"
-    },
-    "build": {
-      "StoryUniverseStudio/limewash": "1.0.0",
+      "StoryUniverseStudio/weather-side": "1.0.0",
       "StoryUniverseStudio/window-glass": "1.0.0",
       "StoryUniverseStudio/window-sash": "1.0.0",
       "StoryUniverseStudio/wood-pine-aged": "1.0.1",
-      "StoryUniverseStudio/wooden-board": "1.3.0"
+      "StoryUniverseStudio/wooden-board": "1.4.0"
+    },
+    "build": {
+      "StoryUniverseStudio/asset-format": "1.5.1",
+      "StoryUniverseStudio/limewash": "1.0.0",
+      "StoryUniverseStudio/weather-side": "1.0.0",
+      "StoryUniverseStudio/window-glass": "1.0.0",
+      "StoryUniverseStudio/window-sash": "1.0.0",
+      "StoryUniverseStudio/wood-pine-aged": "1.0.1",
+      "StoryUniverseStudio/wooden-board": "1.4.0"
     }
   },
-  "release_files": {
-    "Sash window - Hero.blend": {
-      "size": 106801061,
-      "sha256": "75d1fead60de8a0a8bb652ac8c2300b38083de50d53fa08794838ab2ddd9fb97"
-    }
+  "recipes": ["Sash window.json"],
+  "interface": {
+    "offers": [
+      {
+        "name": "Sash window",
+        "kind": "collection",
+        "file": "Sash window.blend",
+        "settings": [
+          {"name": "Wall thickness", "type": "number", "unit": "m", "default": 0.13, "min": 0.1, "max": 0.6},
+          {"name": "Panes across", "type": "integer", "default": 3, "min": 1, "max": 8, "description": "In each sash"},
+          {"name": "Rows above", "type": "integer", "default": 3, "min": 1, "max": 8, "description": "In the upper sash"},
+          {"name": "Rows below", "type": "integer", "default": 2, "min": 1, "max": 8, "description": "In the lower sash"},
+          {"name": "Pane width", "type": "number", "unit": "m", "default": 0.197, "min": 0.08, "max": 0.8},
+          {"name": "Pane height", "type": "number", "unit": "m", "default": 0.248, "min": 0.08, "max": 1.2},
+          {
+            "name": "Raise",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "Slides the lower sash up. It stops before the top"
+          },
+          {"name": "Shown", "type": "integer", "default": 1, "min": 0, "max": 1, "description": "0 hides all of it"}
+        ]
+      }
+    ]
   }
 }
