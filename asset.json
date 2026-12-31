@@ -1,10 +1,10 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.6.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "sash-window",
   "title": "Sash window",
   "description": "An adjustable sliding sash window for Blender, with its frame, trim and sill, in the plain style of about 1800.",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "assembly",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/sash-window",
@@ -13,21 +13,21 @@
   "blender": {"tested": "5.3"},
   "dependencies": {
     "open": {
-      "StoryUniverseStudio/limewash": "1.0.0",
+      "StoryUniverseStudio/limewash": "1.0.1",
       "StoryUniverseStudio/weather-side": "1.0.0",
-      "StoryUniverseStudio/window-glass": "1.0.0",
-      "StoryUniverseStudio/window-sash": "1.0.0",
-      "StoryUniverseStudio/wood-pine-aged": "1.0.1",
-      "StoryUniverseStudio/wooden-board": "1.4.0"
+      "StoryUniverseStudio/window-glass": "1.0.1",
+      "StoryUniverseStudio/window-sash": "1.1.0",
+      "StoryUniverseStudio/wood-pine-aged": "1.0.2",
+      "StoryUniverseStudio/wooden-board": "1.5.0"
     },
     "build": {
-      "StoryUniverseStudio/asset-format": "1.6.1",
-      "StoryUniverseStudio/limewash": "1.0.0",
+      "StoryUniverseStudio/asset-format": "1.7.2",
+      "StoryUniverseStudio/limewash": "1.0.1",
       "StoryUniverseStudio/weather-side": "1.0.0",
-      "StoryUniverseStudio/window-glass": "1.0.0",
-      "StoryUniverseStudio/window-sash": "1.0.0",
-      "StoryUniverseStudio/wood-pine-aged": "1.0.1",
-      "StoryUniverseStudio/wooden-board": "1.4.0"
+      "StoryUniverseStudio/window-glass": "1.0.1",
+      "StoryUniverseStudio/window-sash": "1.1.0",
+      "StoryUniverseStudio/wood-pine-aged": "1.0.2",
+      "StoryUniverseStudio/wooden-board": "1.5.0"
     }
   },
   "recipes": ["Sash window.json"],
